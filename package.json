@@ -1,0 +1,12 @@
+{
+  "name": "sentinelx",
+  "version": "1.0.0",
+  "description": "Predictive maintenance dashboard with browser-based telemetry analysis and 24-hour risk modelling",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "node --test tests/*.mjs",
+    "build": "node --check dist/app.js && node --check dist/worker.js && npm test"
+  }
+}

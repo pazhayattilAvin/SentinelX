@@ -1,0 +1,16 @@
+.openai/
+.env
+.env.*
+!.env.example
+*.log
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+.DS_Store
+.vscode/
+.idea/
+# Local telemetry and exported maintenance records
+*.csv
+*.parquet
+*.sqlite*
