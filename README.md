@@ -4,12 +4,11 @@
 
 Which machine should an operator inspect first? SentinelX ranks equipment by estimated failure risk over the next 24 hours. An operator can inspect the six sensor readings behind an estimate, compare trends, acknowledge an alert and create an inspection task.
 
-[Quick start](#quick-start) · [Screenshots](#screenshots) · [CSV format](#csv-format) · [Model evaluation](#model-evaluation) · [Deployment](#deploy-on-render)
+**[Open the live demo](https://sentinelx-avin.onrender.com/)** · [Quick start](#quick-start) · [Screenshots](#screenshots) · [CSV format](#csv-format) · [Model evaluation](#model-evaluation) · [Deployment](#deploy-on-render)
 
 ![Fleet overview with 20 simulated machines, a selected CNC mill and 24 hours of temperature readings](docs/screenshots/fleet-overview.jpg)
 
-> **Demo data**  
-> The default factory is simulated. Scores illustrate the workflow and have no validation on physical equipment. Use independent engineering review before making maintenance or safety decisions.
+> **Demo data** · The default factory is simulated. Scores illustrate the workflow and have no validation on physical equipment. Use independent engineering review before making maintenance or safety decisions.
 
 ## Try the workflow
 
@@ -101,6 +100,10 @@ The default logistic regression was fitted on 90,000 generated examples. The sep
 | Training | Standardize using the training sample only. Fit ridge-regularized logistic regression on up to 75,000 earlier examples selected with seeded reservoir sampling. |
 | Evaluation | Report precision, recall, F1 and confusion counts at a 50% decision threshold. |
 | Interpretation | Show the strongest positive contributions to the linear score relative to training means. These are associations, not fault diagnoses. |
+
+### Reproducible example
+
+The example pictured above trains on 44,920 readings and evaluates 12,680 later readings. Its 441 true positives, 315 false positives and 180 false negatives yield **58.3% precision, 71.0% recall and 64.1% F1**. Those figures describe the synthetic training exercise only. In particular, 315 of the 756 flagged readings were false alarms. Threshold selection matters for an inspection team with limited time.
 
 If labels are missing or a usable time split cannot be made, the import dialog explains the limitation and available model options. The default risk bands are **Healthy** below 40%, **Warning** from 40% to below 75% and **Critical** at 75% or above. These are adjustable in **Settings**. Sensor chart thresholds are independent of the classifier. Fleet health is the mean of 100% minus each machine’s risk.
 
